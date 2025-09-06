@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://bsyhrlic6v475"]
+
+[ext_resource type="Script" uid="uid://cje8o8dkkrrun" path="res://Scripts/point_area.gd" id="1_hh17y"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_po0v7"]
+size = Vector2(22, 659)
+
+[node name="PointArea" type="Area2D" groups=["Pointarea"]]
+script = ExtResource("1_hh17y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, 319.5)
+shape = SubResource("RectangleShape2D_po0v7")

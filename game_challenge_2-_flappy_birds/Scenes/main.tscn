@@ -1,0 +1,165 @@
+[gd_scene load_steps=7 format=3 uid="uid://djenctupatra2"]
+
+[ext_resource type="PackedScene" uid="uid://ba2jounifbygo" path="res://Scenes/player.tscn" id="1_jjgbg"]
+[ext_resource type="Script" uid="uid://p86bdggm106l" path="res://Scripts/main.gd" id="1_jjvhh"]
+[ext_resource type="Texture2D" uid="uid://b66rtw2rs26my" path="res://Assets/f72d0cc6-0345-4ea6-84f9-02d3d1775044_scaled.jpg" id="2_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://dxhwqukotyxah" path="res://Scenes/obstacles.tscn" id="3_8gbba"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jjgbg"]
+size = Vector2(284, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_jjgbg"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_jjvhh")
+obstacle_scene = ExtResource("3_8gbba")
+
+[node name="GameOver" type="Control" parent="."]
+visible = false
+z_index = 2
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="GameOver"]
+layout_mode = 0
+offset_left = 341.0
+offset_top = 265.0
+offset_right = 839.0
+offset_bottom = 390.0
+theme_override_font_sizes/font_size = 91
+text = "GAMEOVER"
+
+[node name="Retry" type="Button" parent="GameOver"]
+process_mode = 2
+layout_mode = 0
+offset_left = 498.0
+offset_top = 392.0
+offset_right = 637.0
+offset_bottom = 470.0
+theme_override_font_sizes/font_size = 51
+text = "Retry"
+
+[node name="Quit" type="Button" parent="GameOver"]
+process_mode = 2
+layout_mode = 0
+offset_left = 501.0
+offset_top = 496.0
+offset_right = 640.0
+offset_bottom = 574.0
+theme_override_font_sizes/font_size = 51
+text = "Quit"
+
+[node name="StartMenu" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Start" type="Button" parent="StartMenu"]
+process_mode = 2
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 508.0
+offset_top = 299.0
+offset_right = 554.0
+offset_bottom = 330.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 52
+action_mode = 0
+text = "Start"
+
+[node name="Quit" type="Button" parent="StartMenu"]
+process_mode = 2
+layout_mode = 0
+offset_left = 502.0
+offset_top = 401.0
+offset_right = 606.0
+offset_bottom = 473.0
+theme_override_font_sizes/font_size = 46
+text = "Quit
+"
+
+[node name="Control" type="Control" parent="."]
+z_index = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="scoreLabel" type="Label" parent="Control"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 130.0
+offset_right = 181.0
+offset_bottom = 124.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 90
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Player" parent="." instance=ExtResource("1_jjgbg")]
+position = Vector2(284, 132)
+
+[node name="SkyBox" type="Area2D" parent="."]
+position = Vector2(307, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SkyBox"]
+shape = SubResource("RectangleShape2D_jjgbg")
+
+[node name="GroundBox" type="Area2D" parent="."]
+position = Vector2(304, 638)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GroundBox"]
+position = Vector2(0, 9.5)
+shape = SubResource("RectangleShape2D_jjgbg")
+
+[node name="Ground" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+position = Vector2(271, 648)
+shape = SubResource("WorldBoundaryShape2D_jjgbg")
+
+[node name="ObstacleSpawnTimer" type="Timer" parent="."]
+wait_time = 2.0
+autostart = true
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.2, 0.2)
+motion_mirroring = Vector2(1200, 0)
+
+[node name="Parallax2D" type="Parallax2D" parent="ParallaxBackground/ParallaxLayer"]
+repeat_size = Vector2(1200, 0)
+autoscroll = Vector2(-50, 0)
+repeat_times = 5
+follow_viewport = false
+ignore_camera_scroll = true
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer/Parallax2D"]
+position = Vector2(565, 331)
+texture = ExtResource("2_bo1nx")
+
+[node name="Obstacles" type="Node2D" parent="."]
+
+[connection signal="game_started" from="." to="Player" method="_on_main_game_started"]
+[connection signal="pressed" from="GameOver/Retry" to="." method="_on_retry_pressed"]
+[connection signal="pressed" from="GameOver/Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="StartMenu/Start" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="StartMenu/Quit" to="." method="_on_quit_pressed"]
+[connection signal="death" from="Player" to="." method="_on_player_death"]
+[connection signal="body_entered" from="SkyBox" to="Player" method="_on_sky_box_body_entered"]
+[connection signal="body_entered" from="GroundBox" to="Player" method="_on_ground_box_body_entered"]
+[connection signal="timeout" from="ObstacleSpawnTimer" to="." method="_on_obstacle_spawn_timer_timeout"]

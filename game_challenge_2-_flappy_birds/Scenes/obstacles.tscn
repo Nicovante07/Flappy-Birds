@@ -1,0 +1,46 @@
+[gd_scene load_steps=7 format=3 uid="uid://dxhwqukotyxah"]
+
+[ext_resource type="Script" uid="uid://civxmjapn4g65" path="res://obstacles.gd" id="1_q1ohc"]
+[ext_resource type="Texture2D" uid="uid://dxirpnxeyq1fc" path="res://Assets/toprock.png" id="2_v1lsh"]
+[ext_resource type="Texture2D" uid="uid://ban1vlko6spif" path="res://Assets/botrock.png" id="3_weeo4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_trb4n"]
+size = Vector2(74, 105.681)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v1lsh"]
+size = Vector2(75, 126.219)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_weeo4"]
+size = Vector2(20, 112)
+
+[node name="Obstacles" type="CharacterBody2D"]
+script = ExtResource("1_q1ohc")
+
+[node name="Top" type="Sprite2D" parent="."]
+position = Vector2(0.500004, -271)
+scale = Vector2(1.8375, 3.52317)
+texture = ExtResource("2_v1lsh")
+
+[node name="Bottom" type="Sprite2D" parent="."]
+position = Vector2(-1, 294)
+scale = Vector2(1.80851, 3.14865)
+texture = ExtResource("3_weeo4")
+
+[node name="Hazards" type="StaticBody2D" parent="." groups=["Obstacle"]]
+
+[node name="Top" type="CollisionShape2D" parent="Hazards"]
+position = Vector2(4, -257)
+scale = Vector2(1, 3.71875)
+shape = SubResource("RectangleShape2D_trb4n")
+
+[node name="Bottom" type="CollisionShape2D" parent="Hazards"]
+position = Vector2(-2.5, 309)
+scale = Vector2(1, 3.92969)
+shape = SubResource("RectangleShape2D_v1lsh")
+
+[node name="Score Area" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Score Area"]
+shape = SubResource("RectangleShape2D_weeo4")
+
+[connection signal="body_entered" from="Score Area" to="." method="_on_score_area_body_entered"]

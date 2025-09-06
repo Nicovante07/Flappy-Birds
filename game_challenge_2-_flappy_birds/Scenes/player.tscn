@@ -1,0 +1,47 @@
+[gd_scene load_steps=6 format=3 uid="uid://ba2jounifbygo"]
+
+[ext_resource type="Script" uid="uid://dip7khlhooiyr" path="res://Scripts/player.gd" id="1_cvnsp"]
+[ext_resource type="Texture2D" uid="uid://q32r6w44jtvv" path="res://Assets/flappy_chicken.png" id="1_v0iea"]
+[ext_resource type="Texture2D" uid="uid://crbtgcbgrsk1" path="res://Assets/flappy_chicken_dead.png" id="3_6t5aa"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cvnsp"]
+radius = 22.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cvnsp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_v0iea")
+}],
+"loop": true,
+"name": &"alive",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_6t5aa")
+}],
+"loop": true,
+"name": &"dead",
+"speed": 5.0
+}]
+
+[node name="Player" type="CharacterBody2D" groups=["Player"]]
+script = ExtResource("1_cvnsp")
+
+[node name="playercollision" type="CollisionShape2D" parent="."]
+position = Vector2(1, -1)
+shape = SubResource("CircleShape2D_cvnsp")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(1.5, 1.5)
+sprite_frames = SubResource("SpriteFrames_cvnsp")
+animation = &"dead"
+
+[node name="Collision" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Collision"]
+position = Vector2(1, -1)
+shape = SubResource("CircleShape2D_cvnsp")
+
+[connection signal="body_entered" from="Collision" to="." method="_on_collision_body_entered"]
